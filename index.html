@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isaiah Nam</title>
 <meta name="description" content="Isaiah Nam studies computer science at Columbia University and works on GPU cluster operations and low-level performance.">
+<meta name="theme-color" content="#000000">
+<meta property="og:url" content="https://hyowoo-cs.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hyowoo-cs.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Isaiah Nam">
 <meta property="og:description" content="Computer science at Columbia University. I want to keep AI data centers fast and reliable.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='7' height='7' fill='%232b78b8'/><rect x='9' width='7' height='7' fill='%232b78b8'/><rect y='9' width='7' height='7' fill='%232b78b8'/><rect x='9' y='9' width='7' height='7' fill='%23d4573a'/></svg>">
@@ -25,7 +30,7 @@ a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
 header{position:relative;height:340vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000 url(aisle.jpg) center/cover}
 #aisle{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000 0,rgba(0,0,0,.72) 20%,rgba(0,0,0,.12) 48%,transparent 62%)}
 .beat{position:absolute;z-index:1;left:0;right:0;bottom:clamp(1.6rem,6vh,4rem);max-width:1040px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
@@ -33,14 +38,18 @@ header{position:relative;height:340vh}
 .intro p:last-child{margin:0}
 .line{opacity:0;visibility:hidden}
 .line p{font:600 clamp(2rem,5.4vw,3.9rem)/1.06 Archivo,Arial,sans-serif;font-stretch:84%;letter-spacing:-.015em;margin:0;max-width:17ch;text-wrap:balance}
-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:1rem;margin-top:1.1rem}
-#hold{position:absolute;z-index:2;top:1.1rem;right:1.1rem;width:auto;padding:.45rem .9rem;font-size:.9rem;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid #5b6c76}
+nav a{padding:.6rem 0}
+nav{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem;margin-top:.5rem}
+#hold{position:absolute;z-index:2;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:var(--soft);border:1px solid rgba(255,255,255,.22)}
+#hold svg{width:14px;height:14px;fill:currentColor}
+#hold[aria-label^=Play] .bars,#hold[aria-label^=Pause] .tri{display:none}
 @media (prefers-reduced-motion:reduce){header{height:auto}.line{display:none}}
 section{margin-top:clamp(3rem,7vw,5rem)}
 .demo{margin:1.8rem 0 1.6rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.5rem}
 .rack h3{margin-bottom:.7rem}
 .grid{display:grid;grid-template-columns:repeat(26,1fr);gap:2px}
+#hold[hidden]{display:none}
 .grid i{aspect-ratio:1;background:var(--hot);position:relative}
 .grid i.o{background:var(--off)}
 .grid i.p{background:var(--cold)}
@@ -50,7 +59,7 @@ dt,dd{margin:0;padding:.38rem 0;border-top:1px solid var(--line)}
 dd{text-align:right;font-weight:620;font-variant-numeric:tabular-nums}
 .time{display:grid;grid-template-columns:auto 1fr 8.5rem;gap:1.1rem;align-items:center;margin-top:1.6rem;font-size:1rem}
 button{font:600 1rem Archivo,Arial,sans-serif;color:#000;background:var(--ink);border:0;padding:.6rem 0;width:5.4rem;cursor:pointer}
-button:hover{background:#fff}#hold:hover{background:#26343d}
+button:hover{background:#fff}#hold:hover{background:rgba(255,255,255,.16);color:#fff}
 input[type=range]{width:100%;accent-color:var(--ink);height:1.8rem;margin:0;cursor:pointer}
 output{font-variant-numeric:tabular-nums;text-align:right}
 .key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--soft)}
@@ -61,6 +70,7 @@ output{font-variant-numeric:tabular-nums;text-align:right}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:.2rem 2.5rem;padding:1rem 0;border-top:1px solid var(--line)}
 .list p{margin:0}
 @media (max-width:720px){
+ .stage::after{background:linear-gradient(to top,#000 0,rgba(0,0,0,.86) 26%,rgba(0,0,0,.6) 42%,transparent 66%)}
  .intro,.pair,.list li{grid-template-columns:1fr}
  body{font-size:1.0625rem}
  .time{grid-template-columns:auto 1fr}.time output{grid-column:1/-1;text-align:left}
@@ -71,7 +81,7 @@ output{font-variant-numeric:tabular-nums;text-align:right}
 <header>
 <div class="stage">
   <canvas id="aisle" role="img" aria-label="An aisle of 286 servers in a data center. Their lights turn from orange to blue as each one is patched."></canvas>
-  <button type="button" id="hold">Pause</button>
+  <button type="button" id="hold" aria-label="Pause animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="bars" d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"/><path class="tri" d="M3 1l10 6-10 6z"/></svg></button>
   <div class="intro beat">
     <div><h1>Isaiah Nam</h1>
       <nav class="ui" aria-label="Contact">
@@ -166,15 +176,16 @@ function words(){
   beats.forEach((b,i)=>{b.style.opacity=o[i];b.style.visibility=o[i]>.01?'visible':'hidden'});
 }
 addEventListener('scroll',words,{passive:true});words();
-hold.textContent=playing?'Pause':'Play';
-hold.onclick=()=>{playing=!playing;hold.textContent=playing?'Pause':'Play'};
+const label=()=>hold.setAttribute('aria-label',playing?'Pause animation':'Play animation');label();
+hold.onclick=()=>{playing=!playing;label()};
+const still=()=>{hold.hidden=true;cv.style.opacity=0};
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
 try{
-  const {start}=await import('./scene.js?v=2');
-  const s=start(cv,D.rule,{calm,playing:()=>playing,progress,at:new URLSearchParams(location.search).has('t')?+new URLSearchParams(location.search).get('t'):undefined});
+  const {start}=await import('./scene.js?v=3');
+  const s=start(cv,D.rule,{calm,lost:still,playing:()=>playing,progress,at:new URLSearchParams(location.search).has('t')?+new URLSearchParams(location.search).get('t'):undefined});
   if(calm){let was=false;hold.addEventListener('click',()=>{if(!was){was=true;requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)})}})}
   else requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)});
-}catch(e){hold.hidden=true;cv.style.background='#000 url(aisle.jpg) center/cover';console.warn('3D view unavailable',e)}
+}catch(e){still();console.warn('3D view unavailable',e)}
 </script>
 </body>
 </html>
