@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaiah Nam</title>
+<meta name="description" content="Isaiah Nam studies computer science at Columbia University and works on GPU cluster operations and low-level performance.">
+<meta property="og:title" content="Isaiah Nam">
+<meta property="og:description" content="Computer science at Columbia University. I want to keep AI data centers fast and reliable.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='7' height='7' fill='%232b78b8'/><rect x='9' width='7' height='7' fill='%232b78b8'/><rect y='9' width='7' height='7' fill='%232b78b8'/><rect x='9' y='9' width='7' height='7' fill='%23d4573a'/></svg>">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:dark;--page:#000;--ink:#e8eff3;--soft:#9fb1bc;--line:#26343d;--cold:#3a97de;--hot:#f2663b;--off:#46565f;--link:#86c5f5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem) 4rem}
+h1,h2,h3,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(2.6rem,8.2vw,5.4rem);font-weight:640;font-stretch:82%;line-height:.98;letter-spacing:-.018em;margin:0}
+h2{font-size:1.6rem;font-weight:640;font-stretch:88%;line-height:1.2;margin:0 0 .6rem}
+h3{font-size:1.1rem;font-weight:620;line-height:1.35;margin:0}
+p{margin:0 0 1rem;max-width:66ch}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+header{position:relative;height:340vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#aisle{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000 0,rgba(0,0,0,.72) 20%,rgba(0,0,0,.12) 48%,transparent 62%)}
+.beat{position:absolute;z-index:1;left:0;right:0;bottom:clamp(1.6rem,6vh,4rem);max-width:1040px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.2rem 3rem;align-items:end}
+.intro p:last-child{margin:0}
+.line{opacity:0;visibility:hidden}
+.line p{font:600 clamp(2rem,5.4vw,3.9rem)/1.06 Archivo,Arial,sans-serif;font-stretch:84%;letter-spacing:-.015em;margin:0;max-width:17ch;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:1rem;margin-top:1.1rem}
+#hold{position:absolute;z-index:2;top:1.1rem;right:1.1rem;width:auto;padding:.45rem .9rem;font-size:.9rem;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid #5b6c76}
+@media (prefers-reduced-motion:reduce){header{height:auto}.line{display:none}}
+section{margin-top:clamp(3rem,7vw,5rem)}
+.demo{margin:1.8rem 0 1.6rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.5rem}
+.rack h3{margin-bottom:.7rem}
+.grid{display:grid;grid-template-columns:repeat(26,1fr);gap:2px}
+.grid i{aspect-ratio:1;background:var(--hot);position:relative}
+.grid i.o{background:var(--off)}
+.grid i.p{background:var(--cold)}
+.grid i.x::after{content:"";position:absolute;inset:25%;background:#000}
+dl{display:grid;grid-template-columns:1fr auto;margin:.9rem 0 0;font-size:1rem;line-height:1.45}
+dt,dd{margin:0;padding:.38rem 0;border-top:1px solid var(--line)}
+dd{text-align:right;font-weight:620;font-variant-numeric:tabular-nums}
+.time{display:grid;grid-template-columns:auto 1fr 8.5rem;gap:1.1rem;align-items:center;margin-top:1.6rem;font-size:1rem}
+button{font:600 1rem Archivo,Arial,sans-serif;color:#000;background:var(--ink);border:0;padding:.6rem 0;width:5.4rem;cursor:pointer}
+button:hover{background:#fff}#hold:hover{background:#26343d}
+input[type=range]{width:100%;accent-color:var(--ink);height:1.8rem;margin:0;cursor:pointer}
+output{font-variant-numeric:tabular-nums;text-align:right}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--soft)}
+.key i{display:inline-block;width:.8em;height:.8em;margin-right:.5em;position:relative;vertical-align:-.04em}
+.key i.x::after{content:"";position:absolute;inset:25%;background:#000}
+.note{color:var(--soft);font-size:1rem}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:.2rem 2.5rem;padding:1rem 0;border-top:1px solid var(--line)}
+.list p{margin:0}
+@media (max-width:720px){
+ .intro,.pair,.list li{grid-template-columns:1fr}
+ body{font-size:1.0625rem}
+ .time{grid-template-columns:auto 1fr}.time output{grid-column:1/-1;text-align:left}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="stage">
+  <canvas id="aisle" role="img" aria-label="An aisle of 286 servers in a data center. Their lights turn from orange to blue as each one is patched."></canvas>
+  <button type="button" id="hold">Pause</button>
+  <div class="intro beat">
+    <div><h1>Isaiah Nam</h1>
+      <nav class="ui" aria-label="Contact">
+        <a href="mailto:hn2502@columbia.edu">hn2502@columbia.edu</a>
+        <a href="https://github.com/hyowoo-cs">GitHub</a>
+        <a href="https://www.linkedin.com/in/hyowoo-cs">LinkedIn</a>
+      </nav></div>
+    <div><p>I study computer science at Columbia University. I want to keep AI data centers fast and reliable, and I work on GPU cluster operations and low-level performance.</p></div>
+  </div>
+  <div class="line beat"><p>286 GPU servers need an urgent security patch.</p></div>
+  <div class="line beat"><p>Patch them the obvious way, and some jobs are stopped twice.</p></div>
+</div>
+</header>
+<div class="wrap">
+<main>
+<section aria-labelledby="patch">
+  <h2 id="patch">How do you patch 286 GPU servers without stopping the same job twice?</h2>
+  <p>An urgent security patch means emptying every server. If you patch 10% at a time, a job that is stopped can restart on a server that is still waiting, and be stopped again. I tested one rule: start jobs only on servers that are already patched.</p>
+
+  <div class="demo ui">
+    <div class="pair">
+      <div class="rack" data-k="naive"><h3>Restart anywhere</h3><div class="grid" role="img" aria-label="286 servers, restart anywhere"></div>
+        <dl><dt>Times a job was stopped</dt><dd data-s="n"></dd><dt>Of those, stopped again</dt><dd data-s="r"></dd><dt>GPU-hours of work lost</dt><dd data-s="l"></dd></dl></div>
+      <div class="rack" data-k="rule"><h3>Restart on patched servers only</h3><div class="grid" role="img" aria-label="286 servers, restart on patched servers only"></div>
+        <dl><dt>Times a job was stopped</dt><dd data-s="n"></dd><dt>Of those, stopped again</dt><dd data-s="r"></dd><dt>GPU-hours of work lost</dt><dd data-s="l"></dd></dl></div>
+    </div>
+    <div class="time"><button type="button" id="play">Play</button><input type="range" id="t" min="0" max="330" step="5" value="330" aria-label="Time since the rollout started"><output id="now" for="t"></output></div>
+    <ul class="key"><li><i style="background:var(--hot)"></i>Waiting for the patch</li><li><i style="background:var(--off)"></i>Being patched</li><li><i style="background:var(--cold)"></i>Patched</li><li><i class="x" style="background:var(--off)"></i>A job was stopped here again</li></ul>
+  </div>
+
+  <p>This is one typical simulated run. Across 40 start times, the rule cut lost work by 30%. I then built the rollout as a tool and tested it on a real Kubernetes scheduler with simulated nodes, where it cut lost work by 31% on average over five runs.</p>
+  <p class="note">The jobs come from <a href="https://github.com/InternLM/AcmeTrace">AcmeTrace</a>, a public record of a real AI cluster. Placement, patch time and checkpoint timing are assumptions. <a href="https://github.com/hyowoo-cs/gpu-patch-planner">Read the code, results and limits on GitHub</a>.</p>
+</section>
+
+<section aria-labelledby="research">
+  <h2 id="research">Research</h2>
+  <p>I work on low-level code optimization in Professor Junfeng Yang’s group at Columbia. My first contribution to <a href="https://github.com/nocompiler-dev/NoCompiler">NoCompiler</a>, an open-source project that proves optimized machine code correct, replaced one TensorFlow Lite Micro function with a version that takes about 43% fewer modeled cycles than Clang’s -O3 output. <a href="https://github.com/nocompiler-dev/NoCompiler/pull/299">It was merged in December 2026</a>.</p>
+</section>
+
+<section aria-labelledby="other">
+  <h2 id="other">Other projects</h2>
+  <ul class="list">
+    <li><h3><a href="https://github.com/hyowoo-cs/kalshi-calibration">Are prediction markets calibrated?</a></h3><p>Compared prices with outcomes for 1,632 settled weather contracts on Kalshi. Prices were close to the true odds, with a small bias toward long shots.</p></li>
+    <li><h3><a href="https://github.com/hyowoo-cs/pacbot-autonomy">Pathfinding for a Pac-Man robot</a></h3><p>Planning around ghosts raised the pellets collected from 13% to 69% over 500 simulated mazes.</p></li>
+    <li><h3><a href="https://github.com/hyowoo-cs/suits-aia">Assistant for spacesuit displays</a></h3><p>A rule-based prototype for the NASA SUITS student challenge. It answers from live readings and says “no data” instead of guessing.</p></li>
+    <li><h3><a href="https://github.com/hyowoo-cs/spotify-popularity-regression">Can sound predict a hit song?</a></h3><p>A class project with two teammates. On 28,000 songs, audio features explained only about 6% of popularity.</p></li>
+  </ul>
+</section>
+</main>
+</div>
+<script>
+const D={"start":"2023-06-19","naive":{"off":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,300,300,300,300,300,300],"on":[30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,330,330,330,330,330,330],"ev":[[0,295.2,[0,28,29,30,31,56,57,58,84,85,86,87,112,140,141,142,143,144,168,169,170,171,172,173,196,197,198,224,225,252,253,254],0],[0,10.9,[10,11,36,70,100,125,182,183,208,209,234,235,236,237,261,262],0],[0,247.8,[13,71,102,185],0],[0,3.2,[17],0],[0,59.8,[8,9,35,69,122,123,124,156,157,180,181,207,232,233,260,283],0],[0,160.0,[5,6,7,32,63,64,65,66,92,93,94,95,116,117,118,151,152,153,154,176,177,178,179,201,202,203,204,229,257,258,259,282],0],[0,32.1,[12,37,126,127,158,184,263,264],0],[0,294.3,[1,2,3,4,59,60,61,62,88,89,90,91,113,114,115,145,146,147,148,149,150,174,175,199,200,226,227,228,255,256,280,281],0],[0,60.3,[14,73,187,241],0],[0,17.0,[16],0],[0,69.3,[15],0],[30,85.3,[36,37,41,42,43,71,73,78,102,104,126,127,131,158,159,160,161,162,184,185,187,190,191,213,214,215,241,263,264,270,271,272],1],[30,85.3,[30,31,56,57,58,59,84,85,86,87,88,89,112,113,140,141,142,143,144,145,146,169,170,171,172,173,174,198,225,252,253,254],1],[30,49.5,[38,101,265,266],0],[30,10.7,[29,168,196,197],1],[30,42.7,[35,66,69,118,122,156,177,178,179,201,202,203,204,232,282,283],1],[30,21.0,[40],0],[30,2.7,[28],1],[30,0.4,[39],0],[30,129.7,[33,34,67,68,96,97,98,99,119,120,121,155,205,206,230,231],0],[30,85.3,[32,62,63,64,65,90,91,92,93,94,95,114,115,116,117,148,149,150,151,152,153,154,176,199,200,227,228,229,257,258,259,281],1],[30,4.0,[45],0],[60,42.7,[56,57,84,85,86,140,141,142,143,144,169,170,171,172,225,253],1],[60,10.7,[62,91,228,281],1],[60,258.4,[74],0],[60,85.3,[63,64,65,66,67,68,94,95,96,97,116,117,118,119,151,152,153,154,176,177,178,179,201,202,203,204,229,230,257,258,259,282],1],[60,53.3,[60,61,147,175,226,255,256,280],1],[60,85.3,[69,71,73,78,98,99,101,102,120,121,122,126,127,131,155,156,158,184,185,187,205,206,213,231,232,241,263,264,265,266,270,283],1],[60,106.7,[70,100,124,125,182,183,208,209,233,234,235,236,237,260,261,262],1],[60,2.7,[58],1],[60,33.1,[72,211,239,240],0],[60,42.7,[59,87,88,89,90,113,114,115,145,146,148,149,174,198,199,227],1],[60,7.4,[75],0],[60,353.6,[75],0],[60,353.6,[77],0],[60,23.1,[77],0],[60,23.1,[77],0],[60,353.6,[76],0],[60,353.6,[76],0],[60,6.6,[79],0],[90,85.3,[96,97,98,99,100,118,119,120,121,122,124,155,156,177,178,179,182,203,204,205,206,208,230,231,232,233,234,260,261,262,282,283],1],[90,42.7,[101,102,126,127,158,184,185,187,211,237,239,240,263,264,265,266],1],[90,85.3,[87,88,89,90,91,94,113,114,115,144,145,146,147,148,149,151,152,153,154,174,175,198,199,226,227,228,255,256,257,258,280,281],1],[90,21.3,[95,116,117,176,201,202,229,259],1],[90,26.7,[92,93,150,200],1],[90,42.7,[53,54,55,84,85,86,140,141,142,143,169,170,171,172,225,253],1],[90,12.0,[108],0],[90,30.3,[103],0],[120,85.3,[118,119,120,121,122,124,126,127,155,156,158,178,179,182,184,204,205,206,208,230,231,232,233,234,237,260,261,262,263,264,282,283],1],[120,142.2,[129],0],[120,58.7,[123,157,180,181],1],[120,85.3,[83,113,114,115,140,141,142,143,144,145,146,147,148,149,169,170,171,172,174,175,198,199,200,225,226,227,228,253,255,256,280,281],1],[120,26.7,[125,183,209,236],1],[120,42.7,[116,117,150,151,152,153,154,176,177,201,202,203,229,257,258,259],1],[120,341.3,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,112,168,196,197,252],1],[120,60.9,[130],0],[120,1.7,[128,186,210,238],0],[150,85.3,[140,141,142,143,144,145,146,147,148,149,150,168,169,170,171,172,174,175,197,198,199,200,225,226,227,228,252,253,255,256,280,281],1],[150,10.7,[151,152,153,257],1],[150,85.3,[155,156,157,176,177,178,179,180,181,182,201,202,203,204,205,206,207,208,229,230,231,232,233,234,236,258,259,260,261,262,282,283],1],[150,2.7,[154],1],[180,10.7,[170,171,172,253],1],[180,85.3,[113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,168,169,197,225,252],1],[180,85.3,[174,175,176,177,178,179,198,199,200,201,202,203,204,205,206,207,226,227,228,229,230,231,232,255,256,257,258,259,280,281,282,283],1],[180,18.7,[173],1],[180,0.1,[180],0],[180,0.1,[180],0],[180,0.0,[180],0],[180,0.0,[180],0],[180,692.4,[188],0],[180,24.0,[193],0],[180,0.0,[181],0],[180,0.0,[181],0],[180,0.0,[181],0],[210,0.2,[201],0],[210,85.3,[131,132,133,134,135,136,137,138,139,159,160,161,162,163,164,165,166,167,197,198,199,200,225,226,227,228,252,253,255,256,280,281],1],[210,42.7,[83,110,111,196],1],[240,22.7,[235],1],[240,66.0,[242],0],[240,1.0,[224],0],[240,26.7,[229,257,258,259],1],[270,6.5,[269],0],[270,80.8,[267],0],[300,47.5,[284],0],[300,37.0,[284],0]]},"rule":{"off":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,300,300,300,300,300,300],"on":[30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,180,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,330,330,330,330,330,330],"ev":[[90,0.1,[87,88,89,90,91,92,93,94],0],[90,1.7,[84,85,86,112,113,114,115,116,117,118,119,120,121,122,123,124],0],[120,1.1,[136,137,138,139],0],[120,1.7,[132,133,134,135],0],[120,10.9,[125,126,127,128,129,130,131,144,145,146,147,148,149,150,151,152],0],[150,12.3,[157,158,159,160],0],[150,5.2,[167],0],[150,4.7,[167],0],[150,4.7,[167],0],[150,4.6,[167],0],[150,4.5,[167],0],[150,49.5,[153,154,155,156],0],[150,54.0,[164],0],[150,64.8,[163],0],[150,64.9,[162],0],[150,45.0,[166],0],[150,34.5,[166],0],[150,6.0,[166],0],[150,5.3,[166],0],[150,123.8,[140,141,142,143,184,185,186,187,188,189,190,191,192,193,194,195],0],[180,38.3,[168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211],0],[210,32.0,[212,213,214,215,216,217,218,219,220,221,222,223,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249],0],[240,158.2,[251],0],[240,282.4,[250],0],[240,295.2,[224,225,226,227,228,229,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277],0],[270,367.6,[279],0],[270,5.4,[278],0],[270,367.6,[278],0],[300,407.8,[280,281,282,283],0],[300,708.4,[284],0],[300,369.6,[285],0],[300,369.6,[285],0]]}};
+const $=s=>document.querySelector(s),slider=$('#t'),btn=$('#play');
+const racks=[...document.querySelectorAll('.rack')].map(el=>{
+  const g=el.querySelector('.grid'),d=D[el.dataset.k];
+  for(let i=0;i<286;i++)g.append(document.createElement('i'));
+  return{d,cells:[...g.children],s:k=>el.querySelector(`[data-s=${k}]`)};
+});
+function draw(){
+  const t=+slider.value,h=Math.floor(t/60),m=t%60;
+  for(const {d,cells,s} of racks){
+    const again=new Set;let n=0,r=0,l=0;
+    for(const [at,lost,nodes,rep] of d.ev){if(at>t)break;n++;l+=lost;if(rep){r++;nodes.forEach(x=>again.add(x))}}
+    cells.forEach((c,i)=>{c.className=(t>=d.on[i]?'p':t>=d.off[i]?'o':'')+(again.has(i)?' x':'')});
+    s('n').textContent=n;s('r').textContent=r;s('l').textContent=Math.round(l).toLocaleString('en-US');
+  }
+  const label=`${h} h ${String(m).padStart(2,'0')} min`;
+  $('#now').textContent=label;slider.setAttribute('aria-valuetext',label);
+}
+let timer=0;
+function stop(){clearInterval(timer);timer=0;btn.textContent='Play'}
+btn.onclick=()=>{
+  if(timer)return stop();
+  if(+slider.value>=330)slider.value=0;
+  btn.textContent='Pause';draw();
+  timer=setInterval(()=>{slider.value=+slider.value+5;draw();if(+slider.value>=330)stop()},130);
+};
+slider.oninput=()=>{stop();draw()};
+draw();
+
+</script>
+<script type="module">
+// The aisle: 26 racks of 11 servers, driven by the same recorded run as the right-hand grid.
+const head=document.querySelector('header'),beats=[...head.querySelectorAll('.beat')],hold=document.querySelector('#hold'),cv=document.querySelector('#aisle');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=!calm,seen=true;
+const progress=()=>calm?0:Math.min(1,Math.max(0,-head.getBoundingClientRect().top/(head.offsetHeight-innerHeight)));
+const ramp=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
+function words(){
+  if(calm)return;
+  const p=progress(),o=[1-ramp(p,.1,.24),ramp(p,.3,.4)*(1-ramp(p,.54,.62)),ramp(p,.68,.78)];
+  beats.forEach((b,i)=>{b.style.opacity=o[i];b.style.visibility=o[i]>.01?'visible':'hidden'});
+}
+addEventListener('scroll',words,{passive:true});words();
+hold.textContent=playing?'Pause':'Play';
+hold.onclick=()=>{playing=!playing;hold.textContent=playing?'Pause':'Play'};
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+try{
+  const {start}=await import('./scene.js');
+  const s=start(cv,D.rule,{calm,playing:()=>playing,progress,at:new URLSearchParams(location.search).has('t')?+new URLSearchParams(location.search).get('t'):undefined});
+  if(calm){let was=false;hold.addEventListener('click',()=>{if(!was){was=true;requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)})}})}
+  else requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)});
+}catch(e){hold.hidden=true;cv.style.background='#000 url(aisle.jpg) center/cover';console.warn('3D view unavailable',e)}
+</script>
+</body>
+</html>
