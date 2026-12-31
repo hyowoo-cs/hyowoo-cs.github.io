@@ -170,7 +170,7 @@ hold.textContent=playing?'Pause':'Play';
 hold.onclick=()=>{playing=!playing;hold.textContent=playing?'Pause':'Play'};
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
 try{
-  const {start}=await import('./scene.js');
+  const {start}=await import('./scene.js?v=2');
   const s=start(cv,D.rule,{calm,playing:()=>playing,progress,at:new URLSearchParams(location.search).has('t')?+new URLSearchParams(location.search).get('t'):undefined});
   if(calm){let was=false;hold.addEventListener('click',()=>{if(!was){was=true;requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)})}})}
   else requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)});
