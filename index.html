@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Isaiah Nam</title>
-<meta name="description" content="Isaiah Nam studies computer science at Columbia University and works on GPU cluster operations and low-level performance.">
+<title>Isaiah Nam, GPU cluster operations and performance</title>
+<meta name="description" content="Isaiah Nam. Computer science at Columbia University. GPU cluster patching with 30% less lost work, and a merged low-level optimization in NoCompiler.">
 <meta name="theme-color" content="#000000">
 <meta property="og:url" content="https://hyowoo-cs.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hyowoo-cs.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Isaiah Nam">
-<meta property="og:description" content="Computer science at Columbia University. I want to keep AI data centers fast and reliable.">
+<meta property="og:description" content="Computer science at Columbia University. GPU cluster patching with 30% less lost work, and a merged low-level optimization in NoCompiler.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='7' height='7' fill='%232b78b8'/><rect x='9' width='7' height='7' fill='%232b78b8'/><rect y='9' width='7' height='7' fill='%232b78b8'/><rect x='9' y='9' width='7' height='7' fill='%23d4573a'/></svg>">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -20,7 +21,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.6 "Source Serif 4",Georgia,serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem) 4rem}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem) 4rem}
 h1,h2,h3,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
 h1{font-size:clamp(2.6rem,8.2vw,5.4rem);font-weight:640;font-stretch:82%;line-height:.98;letter-spacing:-.018em;margin:0}
 h2{font-size:1.6rem;font-weight:640;font-stretch:88%;line-height:1.2;margin:0 0 .6rem}
@@ -29,21 +30,26 @@ p{margin:0 0 1rem;max-width:66ch}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
-header{position:relative;height:340vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000 url(aisle.jpg) center/cover}
+header{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000 url(aisle.jpg) center/cover}
 #aisle{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000 0,rgba(0,0,0,.72) 20%,rgba(0,0,0,.12) 48%,transparent 62%)}
-.beat{position:absolute;z-index:1;left:0;right:0;bottom:clamp(1.6rem,6vh,4rem);max-width:1040px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.2rem 3rem;align-items:end}
-.intro p:last-child{margin:0}
-.line{opacity:0;visibility:hidden}
-.line p{font:600 clamp(2rem,5.4vw,3.9rem)/1.06 Archivo,Arial,sans-serif;font-stretch:84%;letter-spacing:-.015em;margin:0;max-width:17ch;text-wrap:balance}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#000 0,rgba(0,0,0,.84) 30%,rgba(0,0,0,.4) 50%,transparent 70%)}
+.intro{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:8rem clamp(1.1rem,4vw,2.5rem) clamp(1.6rem,6vh,3.6rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem clamp(2.5rem,6vw,5rem);align-items:end}
+.intro p{margin:0}
+.who p{margin-top:1.1rem;max-width:32em}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;font-size:1rem;margin-top:1.3rem}
 nav a{padding:.6rem 0}
-nav{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem;margin-top:.5rem}
-#hold{position:absolute;z-index:2;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:var(--soft);border:1px solid rgba(255,255,255,.22)}
+nav .mail{background:var(--ink);color:#000;text-decoration:none;font-weight:600;padding:.6rem 1rem}
+nav .mail:hover{background:#fff}
+.work{list-style:none;margin:0;padding:0}
+.work a{display:block;color:inherit;text-decoration:none;padding:1.05rem 0;border-top:1px solid rgba(255,255,255,.28)}
+.work li:last-child a{padding-bottom:0}
+.work strong{display:block;font:620 1.3rem/1.25 Archivo,Arial,sans-serif;font-stretch:90%;margin-bottom:.3rem;text-decoration:underline;text-decoration-thickness:1px;text-wrap:balance;text-underline-offset:.2em;text-decoration-color:var(--link)}
+.work a:hover strong{text-decoration-thickness:2px}
+.work span{color:#c3d0d8;font-size:1.05rem;line-height:1.5;display:block}
+#hold{position:absolute;z-index:2;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:var(--soft);border:1px solid rgba(255,255,255,.22)}
 #hold svg{width:14px;height:14px;fill:currentColor}
 #hold[aria-label^=Play] .bars,#hold[aria-label^=Pause] .tri{display:none}
-@media (prefers-reduced-motion:reduce){header{height:auto}.line{display:none}}
+section h2{scroll-margin-top:1.5rem}
 section{margin-top:clamp(3rem,7vw,5rem)}
 .demo{margin:1.8rem 0 1.6rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.5rem}
@@ -69,31 +75,36 @@ output{font-variant-numeric:tabular-nums;text-align:right}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:.2rem 2.5rem;padding:1rem 0;border-top:1px solid var(--line)}
 .list p{margin:0}
+@media (max-width:900px){nav{gap:.2rem 1rem}nav .mail{padding:.6rem .7rem}}
+@media (max-height:480px){header::after{background:rgba(0,0,0,.62)}.intro{padding-top:3.5rem;padding-bottom:1.2rem}h1{font-size:2.6rem}.who p{margin-top:.6rem}nav{margin-top:.7rem}.work a{padding:.7rem 0}}
 @media (max-width:720px){
- .stage::after{background:linear-gradient(to top,#000 0,rgba(0,0,0,.86) 26%,rgba(0,0,0,.6) 42%,transparent 66%)}
+ header::after{background:linear-gradient(to top,#000 0,rgba(0,0,0,.9) 46%,rgba(0,0,0,.55) 60%,transparent 80%)}
+ .intro{gap:1.4rem;padding-top:11rem}.who p{margin-top:.8rem}nav{margin-top:.9rem;gap:.2rem .9rem}
+ .work a{padding:.8rem 0}.work strong{font-size:1.15rem}.work span{font-size:1rem;line-height:1.42}
  .intro,.pair,.list li{grid-template-columns:1fr}
  body{font-size:1.0625rem}
  .time{grid-template-columns:auto 1fr}.time output{grid-column:1/-1;text-align:left}
 }
+@media (max-width:380px){nav{font-size:.93rem;gap:.2rem .75rem}nav .mail{padding:.6rem .55rem}.intro{padding-top:5.5rem;padding-bottom:1rem;gap:1rem}.who p,.work span{font-size:.97rem}}
 </style>
 </head>
 <body>
 <header>
-<div class="stage">
   <canvas id="aisle" role="img" aria-label="An aisle of 286 servers in a data center. Their lights turn from orange to blue as each one is patched."></canvas>
   <button type="button" id="hold" aria-label="Pause animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="bars" d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"/><path class="tri" d="M3 1l10 6-10 6z"/></svg></button>
-  <div class="intro beat">
-    <div><h1>Isaiah Nam</h1>
+  <div class="intro">
+    <div class="who"><h1>Isaiah Nam</h1>
+      <p>I study computer science at Columbia University (B.A. 2028). I want to keep AI data centers fast and reliable.</p>
       <nav class="ui" aria-label="Contact">
-        <a href="mailto:hn2502@columbia.edu">hn2502@columbia.edu</a>
+        <a class="mail" href="mailto:hn2502@columbia.edu">hn2502@columbia.edu</a>
         <a href="https://github.com/hyowoo-cs">GitHub</a>
         <a href="https://www.linkedin.com/in/hyowoo-cs">LinkedIn</a>
       </nav></div>
-    <div><p>I study computer science at Columbia University. I want to keep AI data centers fast and reliable, and I work on GPU cluster operations and low-level performance.</p></div>
+    <ul class="work" aria-label="Main work">
+      <li><a href="#patch"><strong>GPU cluster patching, 30% less work lost</strong><span>One scheduling rule, simulated on real job records for 286 servers and tested on a Kubernetes scheduler.</span></a></li>
+      <li><a href="#research"><strong>A merged optimization in NoCompiler</strong><span>About 43% fewer modeled cycles than Clang&nbsp;&#8209;O3 on one TensorFlow Lite Micro function.</span></a></li>
+    </ul>
   </div>
-  <div class="line beat"><p>286 GPU servers need an urgent security patch.</p></div>
-  <div class="line beat"><p>Patch them the obvious way, and some jobs are stopped twice.</p></div>
-</div>
 </header>
 <div class="wrap">
 <main>
@@ -127,7 +138,6 @@ output{font-variant-numeric:tabular-nums;text-align:right}
     <li><h3><a href="https://github.com/hyowoo-cs/kalshi-calibration">Are prediction markets calibrated?</a></h3><p>Compared prices with outcomes for 1,632 settled weather contracts on Kalshi. Prices were close to the true odds, with a small bias toward long shots.</p></li>
     <li><h3><a href="https://github.com/hyowoo-cs/pacbot-autonomy">Pathfinding for a Pac-Man robot</a></h3><p>Planning around ghosts raised the pellets collected from 13% to 69% over 500 simulated mazes.</p></li>
     <li><h3><a href="https://github.com/hyowoo-cs/suits-aia">Assistant for spacesuit displays</a></h3><p>A rule-based prototype for the NASA SUITS student challenge. It answers from live readings and says “no data” instead of guessing.</p></li>
-    <li><h3><a href="https://github.com/hyowoo-cs/spotify-popularity-regression">Can sound predict a hit song?</a></h3><p>A class project with two teammates. On 28,000 songs, audio features explained only about 6% of popularity.</p></li>
   </ul>
 </section>
 </main>
@@ -165,23 +175,16 @@ draw();
 </script>
 <script type="module">
 // The aisle: 26 racks of 11 servers, driven by the same recorded run as the right-hand grid.
-const head=document.querySelector('header'),beats=[...head.querySelectorAll('.beat')],hold=document.querySelector('#hold'),cv=document.querySelector('#aisle');
+const head=document.querySelector('header'),hold=document.querySelector('#hold'),cv=document.querySelector('#aisle');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let playing=!calm,seen=true;
-const progress=()=>calm?0:Math.min(1,Math.max(0,-head.getBoundingClientRect().top/(head.offsetHeight-innerHeight)));
-const ramp=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
-function words(){
-  if(calm)return;
-  const p=progress(),o=[1-ramp(p,.1,.24),ramp(p,.3,.4)*(1-ramp(p,.54,.62)),ramp(p,.68,.78)];
-  beats.forEach((b,i)=>{b.style.opacity=o[i];b.style.visibility=o[i]>.01?'visible':'hidden'});
-}
-addEventListener('scroll',words,{passive:true});words();
+const progress=()=>calm?0:Math.min(.5,Math.max(0,scrollY/head.offsetHeight*.5));
 const label=()=>hold.setAttribute('aria-label',playing?'Pause animation':'Play animation');label();
 hold.onclick=()=>{playing=!playing;label()};
 const still=()=>{hold.hidden=true;cv.style.opacity=0};
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
 try{
-  const {start}=await import('./scene.js?v=3');
+  const {start}=await import('./scene.js?v=4');
   const s=start(cv,D.rule,{calm,lost:still,playing:()=>playing,progress,at:new URLSearchParams(location.search).has('t')?+new URLSearchParams(location.search).get('t'):undefined});
   if(calm){let was=false;hold.addEventListener('click',()=>{if(!was){was=true;requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)})}})}
   else requestAnimationFrame(function f(n){if(seen)s.step(n);requestAnimationFrame(f)});
